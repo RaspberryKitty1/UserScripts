@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name        X / Twitter UI Cleaner
 @namespace   https://x.com
-@version     1.7.3
+@version     1.7.4
 @description Removes sidebars, trends, Grok, Premium prompts, post tools, and other UI clutter.
 @author      Raspberrykitty1
 @homepageURL https://x.com
@@ -35,16 +35,26 @@ div[data-testid="super-upsell-UpsellCardRenderProperties"] {
 /* ================================================== */
 
 /* Hide unused navigation links */
+a[aria-label="Articles"],
+a[aria-label="Calls"],
 a[aria-label="Communities"],
 a[aria-label="Grok"],
 a[aria-label="Bookmarks"],
 a[aria-label="Lists"],
+a[aria-label="Money"],
 a[aria-label="Search and explore"],
+a[href="/compose/articles"],
+a[href="/i/calls"],
+a[href="/i/money"],
 a[href^="https://ads.x.com"],
 a[href="/i/spaces/start"],
 a[href="/i/monetization"],
-a[href="/i/jf/creators/studio"],      /* Creator Studio */
-a[href="/i/connect_people"],           /* Follow/Connect */
+a[href="/i/jf/creators/studio"],      
+a[href="/i/connect_people"],           
+a[role="link"][href$="/communities"],  
+a[role="link"][href$="/lists"],        
+div:has(> a[role="link"][href$="/lists"]),
+a[data-testid="AppTabBar_Calls_Link"],
 a[data-testid="AppTabBar_Follow_Link"] {
     display: none !important;
 }
@@ -60,9 +70,11 @@ div[data-testid="super-upsell-UpsellCardRenderProperties"],
 aside[aria-label="Verified Organizations"],
 
 /* Hide Premium-specific navigation and tabs */
+a[aria-label="Business"],
 a[aria-label="Premium"],
 a[data-testid="premium-signup-tab"],
 a[role="link"][href^="/i/premium_sign_up"],
+a[href="/i/verified-orgs-signup"],
 a[href*="referring_page=settings"] {
     display: none !important;
 }
