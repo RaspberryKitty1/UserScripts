@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name        YouTube UI Cleaner
 @namespace   https://github.com/RaspberryKitty1/UserScripts
-@version     1.0.4
+@version     1.0.6
 @description Removes distractions and enhanced bitrate quality options from the YouTube interface.
 @author      Raspberrykitty1
 @homepageURL https://github.com/RaspberryKitty1/UserScripts
@@ -34,11 +34,19 @@ ytd-notification-topbar-button-renderer .yt-spec-icon-badge-shape__badge {
 /*                SIDEBAR CLEANUP                    */
 /* ================================================== */
 
-/* Hide utility links and sidebar footer */
+/* Hide utility links, sidebar footer, and Explore section items */
 ytd-guide-entry-renderer a[href="/reporthistory"],
 ytd-guide-entry-renderer a[title="Help"],
 ytd-guide-entry-renderer a[title="Send feedback"],
-ytd-guide-renderer #footer {
+ytd-guide-renderer #footer,
+ytd-guide-section-renderer:has(h3 > #guide-section-title),
+ytd-guide-entry-renderer:has(> a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]),
+ytd-guide-entry-renderer:has(> a[href="/feed/storefront"]),
+ytd-guide-entry-renderer:has(> a[href="/channel/UC4R8DWoMoI7CAwX8_LjQHig"]),
+ytd-guide-entry-renderer:has(> a[href="/gaming"]),
+ytd-guide-entry-renderer:has(> a[href="/podcasts"]),
+ytd-guide-entry-renderer:has(> a[href="/playables"]),
+ytd-guide-entry-renderer:has(> a[href="/channel_memberships"]) {
   display: none !important;
 }
 
@@ -51,12 +59,15 @@ ytd-guide-renderer > #sections > ytd-guide-section-renderer:last-child {
 /*               WATCH PAGE CLEANUP                  */
 /* ================================================== */
 
-/* Hide shelves, chips, and expandable metadata */
+/* Hide shelves, chips, expandable metadata, and action bar buttons */
 ytd-watch-flexy ytd-expandable-metadata-renderer,
 ytd-watch-flexy yt-related-chip-cloud-renderer,
 ytd-watch-flexy #sponsor-button,
 ytd-watch-flexy #product-shelf,
-ytd-watch-flexy #shopping-description-shelf {
+ytd-watch-flexy #shopping-description-shelf,
+yt-button-view-model.ytd-menu-renderer:nth-of-type(3),
+yt-button-view-model.ytd-menu-renderer:nth-of-type(2),
+#button-shape > .ytSpecButtonShapeNextMainstagePadding.ytSpecButtonShapeNextMainstageIconSize.ytSpecButtonShapeNextEnableBackdropFilterExperiment.ytSpecButtonShapeNextIconButton.ytSpecButtonShapeNextSizeM.ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextHost {
   display: none !important;
 }
 
