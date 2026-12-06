@@ -1,13 +1,13 @@
 /* ==UserStyle==
 @name        NotebookLM UI Cleaner
 @namespace   https://notebook.google.com
-@version     1.3.2
-@description Hides Discovery sections, promotional content, footer, notes, sharing UI, Google Apps menu, featured notebooks, and toggles for a cleaner interface.
+@version     1.5.0
+@description Hides Discovery sections, promotional content, footer, notes, sharing UI, Google Apps menu, featured notebooks/tabs, feedback buttons, upgrade prompts, and Interactive Mode using resilient attributes.
 @author      Raspberrykitty1
 @homepageURL https://github.com/RaspberryKitty1/UserScripts
 ==/UserStyle== */
 
-@-moz-document domain("notebook.google.com") {
+@-moz-document domain("notebook.google.com"), domain("notebooklm.google.com") {
 
 /* ================================================== */
 /*                FOOTER & DISCLAIMER               */
@@ -15,7 +15,9 @@
 
 /* Hide footer and disclaimer */
 footer.footer,
-.footer.mat-body-small {
+.footer.mat-body-small,
+footer,
+[role="contentinfo"] {
   display: none !important;
 }
 
@@ -25,7 +27,9 @@ footer.footer,
 
 /* Hide discovery and promo containers */
 .source-discovery-container,
-.source-discovery-promo-container {
+.source-discovery-promo-container,
+[class*="source-discovery" i],
+[class*="discovery-promo" i] {
   display: none !important;
 }
 
@@ -36,7 +40,10 @@ footer.footer,
 /* Hide share buttons and other non-CTA buttons */
 .non-cta-buttons-container,
 .share-button,
-.share-button-container {
+.share-button-container,
+button[aria-label*="Share" i],
+nb-icon-button[aria-label*="Share" i],
+[class*="share-button" i] {
   display: none !important;
 }
 
@@ -47,7 +54,10 @@ footer.footer,
 /* Hide Add Note button and save-to-note text */
 .add-note-button,
 button .save-to-note-text,
-button.mdc-button.label-medium-button.mdc-button--outlined.mat-unthemed {
+button[aria-label*="Add note" i],
+button[aria-label*="Save to note" i],
+[class*="save-to-note" i],
+[class*="add-note" i] {
   display: none !important;
 }
 
@@ -56,19 +66,28 @@ button.mdc-button.label-medium-button.mdc-button--outlined.mat-unthemed {
 /* ================================================== */
 
 /* Hide Google Apps menu */
-#gbwa .gb_D {
+#gbwa .gb_D,
+#gbwa,
+[aria-label*="Google apps" i],
+[aria-label*="Google Apps" i] {
   display: none !important;
 }
 
 /* ================================================== */
-/*           FEATURED NOTEBOOKS (MAIN PAGE)        */
+/*        FEATURED NOTEBOOKS & PROJECT TABS         */
 /* ================================================== */
 
-/* Hide featured projects, see-all buttons, and editor's picks toggle */
+/* Hide featured projects, see-all buttons, editor's picks toggle, and project tabs */
 .featured-projects-container,
 .see-all-button-container,
 .project-section-toggle-option .editors-picks-toggle-label,
-.project-section-toggle-option:has(.editors-picks-toggle-label) {
+.project-section-toggle-option:has(.editors-picks-toggle-label),
+[class*="featured-projects" i],
+[class*="editors-picks" i],
+nb-button[data-project-section="3"],
+nb-button[data-project-section="3"] button[role="tab"],
+nb-button[data-project-section="5"],
+nb-button[data-project-section="5"] button[role="tab"] {
   display: none !important;
 }
 
@@ -76,7 +95,21 @@ button.mdc-button.label-medium-button.mdc-button--outlined.mat-unthemed {
 /*           FEEDBACK BUTTONS (THUMBS UP/DOWN)     */
 /* ================================================== */
 
-/* Hide thumbs up/down feedback buttons */
+/* Hide thumbs up/down feedback buttons across <button> and <nb-icon-button> */
+nb-icon-button[fonticonname="thumb_up"],
+nb-icon-button[fonticonname="thumb_down"],
+nb-icon-button[aria-label="Good summary"],
+nb-icon-button[aria-label="Bad summary"],
+nb-icon-button[aria-label="Good discussion"],
+nb-icon-button[aria-label="Bad discussion"],
+nb-icon-button[mattooltip="Good summary"],
+nb-icon-button[mattooltip="Bad summary"],
+nb-icon-button[mattooltip="Good discussion"],
+nb-icon-button[mattooltip="Bad discussion"],
+button[aria-label="Good summary"],
+button[aria-label="Bad summary"],
+button[aria-label="Good discussion"],
+button[aria-label="Bad discussion"],
 button[mattooltip="Good discussion"],
 button[mattooltip="Good summary"],
 button[mattooltip="Bad discussion"],
@@ -91,7 +124,11 @@ button[mattooltip="Bad summary"] {
 /* Hide upgrade / Pro buttons */
 button#UPGRADE_OR_MANAGE_PLUS,
 button#UPGRADE_OR_MANAGE_PLUS span.mat-mdc-menu-item-text,
-button#UPGRADE_OR_MANAGE_PLUS .upgrade-icon-wrapper {
+button#UPGRADE_OR_MANAGE_PLUS .upgrade-icon-wrapper,
+[id*="UPGRADE" i],
+[aria-label*="Upgrade" i],
+[aria-label*="Plus" i],
+[class*="upgrade-icon" i] {
   display: none !important;
 }
 
@@ -99,7 +136,9 @@ button#UPGRADE_OR_MANAGE_PLUS .upgrade-icon-wrapper {
 /*             INTERACTIVE MODE BUTTON             */
 /* ================================================== */
 
-/* Hide Interactive Mode button */
+/* Hide Interactive Mode button across icon and tonal button variants */
+button[aria-label="Interactive mode"],
+nb-icon-button[aria-label="Interactive mode"],
 .artifact-action-container button[mattooltip="Interactive mode"] {
   display: none !important;
 }
