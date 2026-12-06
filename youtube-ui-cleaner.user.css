@@ -1,8 +1,8 @@
 /* ==UserStyle==
 @name        YouTube UI Cleaner
 @namespace   https://github.com/RaspberryKitty1/UserScripts
-@version     1.0.2
-@description Removes distractions from the YouTube interface.
+@version     1.0.4
+@description Removes distractions and enhanced bitrate quality options from the YouTube interface.
 @author      Raspberrykitty1
 @homepageURL https://github.com/RaspberryKitty1/UserScripts
 @match       *://www.youtube.com/*
@@ -15,93 +15,68 @@
 /*                 HEADER CLEANUP                    */
 /* ================================================== */
 
-/* Hide upload and voice search buttons */
-a.yt-spec-button-shape-next[aria-label="Upload"],
-#voice-search-button {
-    display: none !important;
-}
-
-/* Hide notifications button and badge */
-ytd-notification-topbar-button-renderer,
-.yt-spec-icon-badge-shape__badge {
-    display: none !important;
-}
-
-/* Hide experimental and tag features */
-#flexible-item-buttons,
+/* Hide upload, voice search, notifications, and experimental/AI triggers */
+ytd-masthead a[aria-label="Upload"],
+ytd-masthead #voice-search-button,
+ytd-masthead ytd-notification-topbar-button-renderer,
+ytd-masthead #flexible-item-buttons,
+button[aria-label="Ask YouTube"],
 .ysm-tags {
-    display: none !important;
+  display: none !important;
 }
 
-/* Hide "Ask YouTube" button */
-button[aria-label="Ask YouTube"] {
-    display: none !important;
+/* Scope notification badge hiding to the topbar notification button */
+ytd-notification-topbar-button-renderer .yt-spec-icon-badge-shape__badge {
+  display: none !important;
 }
 
 /* ================================================== */
 /*                SIDEBAR CLEANUP                    */
 /* ================================================== */
 
-/* Hide Explore and "More from YouTube" sections */
-ytd-guide-section-renderer.style-scope:nth-of-type(4),
-ytd-guide-section-renderer.style-scope:nth-of-type(5) {
-    display: none !important;
-}
-
-/* Hide utility sidebar links */
+/* Hide utility links and sidebar footer */
 ytd-guide-entry-renderer a[href="/reporthistory"],
 ytd-guide-entry-renderer a[title="Help"],
-ytd-guide-entry-renderer a[title="Send feedback"] {
-    display: none !important;
-}
-
-/* Hide sidebar footer links */
+ytd-guide-entry-renderer a[title="Send feedback"],
 ytd-guide-renderer #footer {
-    display: none !important;
+  display: none !important;
 }
 
-/* Safety override to keep last section visible */
+/* Keep the final guide section visible without overriding its layout display */
 ytd-guide-renderer > #sections > ytd-guide-section-renderer:last-child {
-    display: block !important;
+  display: revert !important;
 }
 
 /* ================================================== */
 /*               WATCH PAGE CLEANUP                  */
 /* ================================================== */
 
-/* Hide AI summary and filter chips */
-ytd-expandable-metadata-renderer,
-yt-related-chip-cloud-renderer {
-    display: none !important;
+/* Hide shelves, chips, and expandable metadata */
+ytd-watch-flexy ytd-expandable-metadata-renderer,
+ytd-watch-flexy yt-related-chip-cloud-renderer,
+ytd-watch-flexy #sponsor-button,
+ytd-watch-flexy #product-shelf,
+ytd-watch-flexy #shopping-description-shelf {
+  display: none !important;
 }
 
-/* Expand video content to full width */
+/* Hide enhanced / Premium bitrate rows in the quality menu */
+.ytp-quality-menu .ytp-menuitem:has(.ytp-premium-label) {
+  display: none !important;
+}
+
+/* Expand main watch column to full width (collapses secondary column) */
 ytd-watch-flexy:not([hidden]) #columns.ytd-watch-flexy {
-    grid-template-columns: 1fr !important;
-    max-width: unset !important;
+  grid-template-columns: 1fr !important;
+  max-width: unset !important;
 }
 
-#primary,
-#primary-inner {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    flex: 1 1 100% !important;
-}
-
-/* Hide channel membership/sponsor button */
-#sponsor-button {
-    display: none !important;
-}
-
-/* Hide product/merchandise shelf */
-#product-shelf {
-    display: none !important;
-}
-
-/* Hide shopping description shelf */
-#shopping-description-shelf {
-    display: none !important;
+ytd-watch-flexy #primary,
+ytd-watch-flexy #primary-inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 100% !important;
 }
 
 }
